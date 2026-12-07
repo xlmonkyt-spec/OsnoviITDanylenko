@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><title>users</title>
+<style>body{font-family:Arial;padding:20px}table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px}</style></head>
+<body><h2>Таблиця users (SELECT)</h2><table id="t"></table>
+<script>
+async function load(){
+  const u = await (await fetch('/api/users')).json();
+  t.innerHTML = '<tr><th>id</th><th>full_name</th><th>email</th><th>created_at</th><th>last_login</th><th></th></tr>' +
+    u.map(r=>`<tr><td>${r.id}</td><td>${r.full_name}</td><td>${r.email}</td><td>${r.created_at}</td><td>${r.last_login??''}</td><td><button onclick="del(${r.id})">DELETE</button></td></tr>`).join('');
+}
+async function del(id){ await fetch('/api/users/'+id,{method:'DELETE'}); load(); }
+load();
+</script></body></html>

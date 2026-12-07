@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lighthouse — Sign in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="sunset">
+<main class="card">
+
+  <!-- ЛІВА ЧАСТИНА: сцена з маяком (SVG, кольори залежать від теми) -->
+  <div class="photo" id="photo">
+    <svg viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-label="Lighthouse at the sea">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".45" style="stop-color:var(--sky2)"/>
+          <stop offset=".75" style="stop-color:var(--sky3)"/><stop offset="1" style="stop-color:var(--sky4)"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/>
+        </linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" style="stop-color:var(--sky4)" stop-opacity=".8"/><stop offset="1" style="stop-color:var(--sky3)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+      </defs>
+
+      <rect width="1000" height="800" fill="url(#sky)"/>
+      <g fill="#fff">
+        <circle class="star" cx="90" cy="70" r="2"/><circle class="star" cx="240" cy="130" r="1.5"/><circle class="star" cx="380" cy="50" r="2"/>
+        <circle class="star" cx="620" cy="90" r="1.5"/><circle class="star" cx="780" cy="40" r="2"/><circle class="star" cx="900" cy="150" r="1.5"/>
+        <circle class="star" cx="150" cy="210" r="1.5"/><circle class="star" cx="860" cy="260" r="2"/><circle class="star" cx="700" cy="190" r="1.5"/>
+      </g>
+      <circle cx="250" cy="470" r="230" fill="url(#sun)"/>
+      <circle cx="250" cy="470" r="52" style="fill:var(--sky4)"/>
+
+      <!-- гори -->
+      <polygon points="0,520 120,430 230,500 380,400 520,505 700,420 860,500 1000,450 1000,540 0,540" style="fill:var(--sea1)" opacity=".55"/>
+      <polygon points="0,540 160,470 300,535 470,455 640,540 820,480 1000,530 1000,560 0,560" style="fill:var(--sea2)" opacity=".75"/>
+
+      <!-- море -->
+      <rect y="540" width="1000" height="260" fill="url(#sea)"/>
+      <g stroke-linecap="round" fill="none" style="stroke:var(--sky4)" opacity=".55">
+        <g class="wave"><path d="M60 585h140M300 610h200M620 590h160" stroke-width="3"/></g>
+        <g class="wave"><path d="M150 640h180M480 660h230M800 645h120" stroke-width="3"/></g>
+        <g class="wave"><path d="M20 710h220M380 730h260M720 715h240" stroke-width="3"/></g>
+        <g class="wave"><path d="M120 570h60M430 575h80" stroke-width="2.5"/></g>
+      </g>
+
+      <!-- промінь маяка -->
+      <polygon class="beam" points="500,232 1000,150 1000,320" fill="url(#beamg)"/>
+      <polygon class="beam" points="500,232 0,150 0,320" fill="url(#beamg)" opacity=".5"/>
+
+      <!-- острів і маяк -->
+      <polygon points="330,640 400,560 470,545 560,545 660,570 720,640 760,660 280,660" fill="#1a1626"/>
+      <polygon points="300,660 380,600 470,590 600,596 700,620 760,660" fill="#0f0c18"/>
+      <polygon points="462,552 538,552 524,300 476,300" fill="#f4f1ee"/>
+      <polygon points="470,470 530,470 526,430 474,430" style="fill:var(--accent)"/>
+      <polygon points="476,380 524,380 522,345 478,345" style="fill:var(--accent)"/>
+      <rect x="464" y="288" width="72" height="12" fill="#2a2433"/>
+      <rect x="480" y="244" width="40" height="44" fill="#fff6c8"/>
+      <rect x="480" y="244" width="40" height="44" fill="none" stroke="#2a2433" stroke-width="4"/>
+      <polygon points="470,244 530,244 500,208" style="fill:var(--accent)"/>
+      <circle cx="500" cy="232" r="22" fill="#fff6c8" opacity=".35"/>
+
+      <!-- яхта -->
+      <g transform="translate(700,590)">
+        <polygon points="0,0 0,-110 60,-12" fill="#f4f1ee"/>
+        <polygon points="-6,-6 -6,-78 -44,-6" fill="#e5dfda"/>
+        <path d="M-50 4h120l-16 22h-88z" fill="#241d2e"/>
+        <ellipse cx="10" cy="36" rx="70" ry="6" fill="#000" opacity=".25"/>
+      </g>
+    </svg>
+  
+  </div>
+
+  <!-- ПРАВА ЧАСТИНА: форми -->
+  <section class="panel">
+    <div>
+      <div class="top">
+        <div class="logo"><i></i> БІКС26-2</div>
+        <div class="themes" id="themes" title="Колір теми">
+          <button data-t="sunset" style="background:linear-gradient(135deg,#ff7a59,#5b2c6f)"></button>
+          <button data-t="ocean"  style="background:linear-gradient(135deg,#1fb6ff,#14507c)"></button>
+          <button data-t="aurora" style="background:linear-gradient(135deg,#2ee59d,#0b5a4c)"></button>
+          <button data-t="violet" style="background:linear-gradient(135deg,#b86bff,#e063c8)"></button>
+        </div>
+      </div>
+
+      <!-- SIGN IN -->
+      <form class="view active" id="signin" novalidate>
+        <h1>Немає аккаунту? Зарєєструйся</h1>
+        <p class="sub">Увійди, щоб продовжити</p>
+        <label class="l" for="si-email">ЛОГІН</label>
+        <div class="field"><input type="email" id="si-email" placeholder="Email or phone number" required></div>
+        <label class="l" for="si-pass">ПАРОЛЬ</label>
+        <div class="field">
+          <input type="password" id="si-pass" placeholder="Enter password" required>
+          <button type="button" class="eye" data-target="si-pass" aria-label="Show password">👁</button>
+        </div>
+        <div class="row">
+          <label><input type="checkbox"> Запам'ятати</label>
+          <a>Забули пароль?</a>
+        </div>
+        <button class="btn" type="submit">Увійти</button>
+        <div class="divider">або</div>
+        <button class="btn google" type="button">Увійти за допомогою Google</button>
+        <p class="switch">Немає аккаунту? <a data-go="signup">Зарєєструватись</a></p>
+        <p class="msg" id="si-msg"></p>
+      </form>
+
+      <!-- SIGN UP -->
+      <form class="view" id="signup" novalidate>
+        <h1>Create your account</h1>
+        <p class="sub">Це займе хвилину</p>
+        <label class="l" for="su-name">FULL NAME</label>
+        <div class="field"><input type="text" id="su-name" placeholder="Enter your full name" required></div>
+        <label class="l" for="su-email">EMAIL</label>
+        <div class="field"><input type="email" id="su-email" placeholder="Enter your email address" required></div>
+        <label class="l" for="su-pass">PASSWORD</label>
+        <div class="field">
+          <input type="password" id="su-pass" placeholder="Create a password" required>
+          <button type="button" class="eye" data-target="su-pass" aria-label="Show password">👁</button>
+        </div>
+        <div class="strength"><i id="bar"></i></div>
+        <label class="l" for="su-pass2">CONFIRM PASSWORD</label>
+        <div class="field">
+          <input type="password" id="su-pass2" placeholder="Re-enter password" required>
+          <button type="button" class="eye" data-target="su-pass2" aria-label="Show password">👁</button>
+        </div>
+        <p class="hint">Use 8 or more characters.</p>
+        <div class="row"><label><input type="checkbox" id="su-terms"> <span>I agree to the <a>Terms of Service</a> and <a>Privacy Policy</a>.</span></label></div>
+        <button class="btn" type="submit">Create account</button>
+        <button class="btn google" type="button">Or sign up with Google</button>
+        <p class="switch">Already have an account? <a data-go="signin">Sign in</a></p>
+        <p class="msg" id="su-msg"></p>
+      </form>
+    </div>
+    <footer>© Danylenko Yehor </footer>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
